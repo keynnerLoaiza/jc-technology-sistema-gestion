@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Proyecto - J&C Technology</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .form-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .team-section {
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .team-member {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .team-member select {
+            flex: 1;
+        }
+        
+        .team-member .role-select {
+            flex: 0 0 150px;
+        }
+        
+        .btn-remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .btn-add {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Crear Nuevo Proyecto</h1>
+        
+        <form id="projectForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nombre">Nombre del Proyecto *</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cliente">Cliente *</label>
+                    <select id="cliente" name="cliente" required>
+                        <option value="">Seleccionar cliente...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fechaInicio">Fecha de Inicio *</label>
+                    <input type="date" id="fechaInicio" name="fechaInicio" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fechaFin">Fecha de Finalización</label>
+                    <input type="date" id="fechaFin" name="fechaFin">
+                </div>
+                
+                <div class="form-group">
+                    <label for="presupuesto">Presupuesto</label>
+                    <input type="number" id="presupuesto" name="presupuesto" step="0.01" min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="prioridad">Prioridad</label>
+                    <select id="prioridad" name="prioridad">
+                        <option value="baja">Baja</option>
+                        <option value="media" selected>Media</option>
+                        <option value="alta">Alta</option>
+                        <option value="critica">Crítica</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="descripcion">Descripción del Proyecto</label>
+                    <textarea id="descripcion" name="descripcion" placeholder="Describe los objetivos y alcance del proyecto..."></textarea>
+                </div>
+            </div>
+            
+            <div class="team-section">
+                <h3>Equipo del Proyecto</h3>
+                
+                <div class="form-group">
+                    <label for="lider">Líder del Proyecto *</label>
+                    <select id="lider" name="lider" required>
+                        <option value="">Seleccionar líder...</option>
+                    </select>
+                </div>
+                
+                <h4>Miembros del Equipo</h4>
+                <div id="teamMembers">
+                    <!-- Los miembros se agregan dinámicamente -->
+                </div>
+                <button type="button" class="btn-add" onclick="addTeamMember()">+ Agregar Miembro</button>
+            </div>
+            
+            <div id="message"></div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button type="submit" class="btn-primary" id="submitBtn">Crear Proyecto</button>
+                <button type="button" class="btn-secondary" onclick="window.history.back()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/crear-proyecto-updated.js"></script>
+    <script>
+        // Datos mock para desarrollo (mantenidos como fallback)
+        const mockClientes = [
+            { id: 1, nombre: 'Empresa ABC S.A.S' },
+            { id: 2, nombre: 'Corporación XYZ' },
+            { id: 3, nombre: 'Startup Innovadora' },
+            { id: 4, nombre: 'Gobierno Municipal' },
+            { id: 5, nombre: 'Universidad Nacional' }
+        ];
+        
+        const mockUsuarios = [
+            { id: 1, nombre: 'Juan Pérez', rol: 'Project Manager' },
+            { id: 2, nombre: 'María García', rol: 'Desarrollador Senior' },
+            { id: 3, nombre: 'Carlos López', rol: 'Diseñador UX/UI' },
+            { id: 4, nombre: 'Ana Martínez', rol: 'Analista de Sistemas' },
+            { id: 5, nombre: 'Pedro Rodríguez', rol: 'Desarrollador Frontend' },
+            { id: 6, nombre: 'Laura Sánchez', rol: 'Desarrollador Backend' },
+            { id: 7, nombre: 'Miguel Torres', rol: 'QA Tester' },
+            { id: 8, nombre: 'Sofia Herrera', rol: 'DevOps Engineer' }
+        ];
+        
+        const roles = [
+            'Desarrollador Frontend',
+            'Desarrollador Backend',
+            'Desarrollador Full Stack',
+            'Diseñador UX/UI',
+            'Analista de Sistemas',
+            'QA Tester',
+            'DevOps Engineer',
+            'Scrum Master',
+            'Product Owner'
+        ];
+        
+        // Inicializar formulario
+        document.addEventListener('DOMContentLoaded', function() {
+            loadClientes();
+            loadUsuarios();
+            setDefaultDates();
+            addTeamMember(); // Agregar un miembro por defecto
+        });
+        
+        // Cargar clientes
+        async function loadClientes() {
+            const clienteSelect = document.getElementById('cliente');
+            
+            try {
+                // Cargar desde API actualizada
+                const token = localStorage.getItem('token');
+                const response = await fetch('http://localhost:3001/api/clientes', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const clientes = await response.json();
+                    populateSelect(clienteSelect, clientes, 'nombre');
+                } else {
+                    throw new Error('API no disponible');
+                }
+            } catch (error) {
+                console.log('Usando datos mock para clientes');
+                populateSelect(clienteSelect, mockClientes, 'nombre');
+            }
+        }
+        
+        // Cargar usuarios
+        async function loadUsuarios() {
+            try {
+                // Intentar cargar desde API
+                const response = await fetch('http://localhost:3001/api/users');
+                if (response.ok) {
+                    const usuarios = await response.json();
+                    populateUserSelects(usuarios.data || usuarios);
+                } else {
+                    throw new Error('API no disponible');
+                }
+            } catch (error) {
+                console.log('Usando datos mock para usuarios');
+                populateUserSelects(mockUsuarios);
+            }
+        }
+        
+        // Poblar select con opciones
+        function populateSelect(selectElement, data, textField) {
+            data.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.id;
+                option.textContent = item[textField];
+                selectElement.appendChild(option);
+            });
+        }
+        
+        // Poblar selects de usuarios
+        function populateUserSelects(usuarios) {
+            const liderSelect = document.getElementById('lider');
+            populateSelect(liderSelect, usuarios, 'nombre');
+        }
+        
+        // Establecer fechas por defecto
+        function setDefaultDates() {
+            const today = new Date();
+            const nextMonth = new Date(today);
+            nextMonth.setMonth(today.getMonth() + 1);
+            
+            document.getElementById('fechaInicio').value = today.toISOString().split('T')[0];
+            document.getElementById('fechaFin').value = nextMonth.toISOString().split('T')[0];
+        }
+        
+        // Agregar miembro del equipo
+        function addTeamMember() {
+            const container = document.getElementById('teamMembers');
+            const memberDiv = document.createElement('div');
+            memberDiv.className = 'team-member';
+            
+            memberDiv.innerHTML = `
+                <select name="miembro" required>
+                    <option value="">Seleccionar miembro...</option>
+                    ${mockUsuarios.map(user => `<option value="${user.id}">${user.nombre}</option>`).join('')}
+                </select>
+                <select name="rol" class="role-select" required>
+                    <option value="">Seleccionar rol...</option>
+                    ${roles.map(rol => `<option value="${rol}">${rol}</option>`).join('')}
+                </select>
+                <button type="button" class="btn-remove" onclick="removeTeamMember(this)">Eliminar</button>
+            `;
+            
+            container.appendChild(memberDiv);
+        }
+        
+        // Eliminar miembro del equipo
+        function removeTeamMember(button) {
+            button.parentElement.remove();
+        }
+        
+        // Mostrar mensaje
+        function showMessage(text, type = 'loading') {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `<div class="message ${type}">${text}</div>`;
+        }
+        
+        // Manejar envío del formulario
+        document.getElementById('projectForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creando...';
+            
+            showMessage('Creando proyecto...', 'loading');
+            
+            try {
+                // Recopilar datos del formulario
+                const formData = new FormData(this);
+                const projectData = {
+                    nombre: formData.get('nombre'),
+                    cliente_id: formData.get('cliente'),
+                    descripcion: formData.get('descripcion'),
+                    fecha_inicio: formData.get('fechaInicio'),
+                    fecha_fin: formData.get('fechaFin'),
+                    presupuesto: formData.get('presupuesto') ? parseFloat(formData.get('presupuesto')) : null,
+                    prioridad: formData.get('prioridad'),
+                    lider_id: formData.get('lider'),
+                    estado: 'planificacion'
+                };
+                
+                // Recopilar miembros del equipo
+                const miembros = [];
+                const memberSelects = document.querySelectorAll('select[name="miembro"]');
+                const roleSelects = document.querySelectorAll('select[name="rol"]');
+                
+                for (let i = 0; i < memberSelects.length; i++) {
+                    if (memberSelects[i].value && roleSelects[i].value) {
+                        miembros.push({
+                            usuario_id: memberSelects[i].value,
+                            rol: roleSelects[i].value
+                        });
+                    }
+                }
+                
+                projectData.miembros = miembros;
+                
+                console.log('Datos del proyecto:', projectData);
+                
+                // Enviar a la API
+                const token = localStorage.getItem('token');
+                const response = await fetch('http://localhost:3001/api/projects', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(projectData)
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    showMessage('¡Proyecto creado exitosamente!', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html#proyectos';
+                    }, 2000);
+                } else {
+                    const error = await response.json();
+                    showMessage(error.message || 'Error al crear el proyecto', 'error');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Error de conexión. Proyecto guardado localmente.', 'error');
+                
+                // Guardar en localStorage como fallback
+                const projects = JSON.parse(localStorage.getItem('projects') || '[]');
+                const newProject = {
+                    id: Date.now(),
+                    ...Object.fromEntries(new FormData(this)),
+                    created_at: new Date().toISOString()
+                };
+                projects.push(newProject);
+                localStorage.setItem('projects', JSON.stringify(projects));
+                
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html#proyectos';
+                }, 2000);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Crear Proyecto';
+            }
+        });
+    </script>
+</body>
+</html>

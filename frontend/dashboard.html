@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J&C Technology - Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <div id="loading-screen" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Cargando Dashboard...</p>
+    </div>
+
+    <div id="dashboard-container" class="dashboard-container app-hidden">
+        <aside class="sidebar-optimized">
+            <div class="sidebar-header-optimized">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">J&C</div>
+                    <div class="sidebar-logo-text">Technology</div>
+                </div>
+            </div>
+
+            <nav class="nav-menu-optimized">
+                <div class="nav-section">
+                    <div class="nav-section-title">Principal</div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link-optimized" data-section="dashboard">
+                            <i data-feather="home" class="nav-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Gestión</div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link-optimized active" data-section="proyectos">
+                            <i data-feather="folder" class="nav-icon"></i>
+                            <span>Proyectos</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link-optimized" data-section="tareas">
+                            <i data-feather="check-square" class="nav-icon"></i>
+                            <span>Tareas</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link-optimized" data-section="calendario">
+                            <i data-feather="calendar" class="nav-icon"></i>
+                            <span>Calendario</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link-optimized" data-section="servicios">
+                            <i data-feather="briefcase" class="nav-icon"></i>
+                            <span>Servicios</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Usuarios</div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link-optimized" data-section="usuarios">
+                            <i data-feather="users" class="nav-icon"></i>
+                            <span>Usuarios</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link-optimized" data-section="perfil">
+                            <i data-feather="user" class="nav-icon"></i>
+                            <span>Perfil</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-profile">
+                    <div class="user-avatar-optimized" id="user-avatar">A</div>
+                    <div class="user-info-optimized">
+                        <span class="user-name-optimized" id="user-name">Admin</span>
+                        <span class="user-role-optimized" id="user-role">Administrador</span>
+                    </div>
+                    <button class="logout-btn-optimized" id="logout-btn" title="Cerrar Sesión">
+                        <i data-feather="log-out"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content-optimized">
+            <header class="header-optimized">
+                <div class="breadcrumb-optimized">
+                    <span class="breadcrumb-item">Dashboard</span>
+                    <span class="breadcrumb-separator">›</span>
+                    <span class="breadcrumb-item current" id="current-page">Dashboard</span>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <section id="dashboard" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Bienvenido de vuelta</h1>
+                        <p class="page-subtitle">Resumen de actividad reciente</p>
+                    </div>
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <div class="kpi-title">Proyectos Activos</div>
+                                <div class="kpi-icon primary"><i data-feather="folder"></i></div>
+                            </div>
+                            <div class="kpi-value" id="projects-count">0</div>
+                            <div class="kpi-trend positive"><i data-feather="trending-up"></i><span id="projects-trend">+0%</span></div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <div class="kpi-title">Usuarios Activos</div>
+                                <div class="kpi-icon success"><i data-feather="users"></i></div>
+                            </div>
+                            <div class="kpi-value" id="users-count">0</div>
+                            <div class="kpi-trend positive"><i data-feather="trending-up"></i><span id="users-trend">+0%</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="proyectos" class="content-section active">
+                    <div class="page-header">
+                        <h1 class="page-title">Gestión de Proyectos</h1>
+                        <button class="btn btn-primary" onclick="window.open('crear-proyecto.html', '_blank')">Nuevo Proyecto</button>
+                    </div>
+                    <div class="projects-grid" id="projects-container">
+                        <!-- Los proyectos se cargan dinámicamente -->
+                    </div>
+                </section>
+
+                <section id="tareas" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Gestión de Tareas</h1>
+                    </div>
+                    <div class="kanban-board">
+                        <div class="kanban-column">
+                            <h3>Por Hacer</h3>
+                            <div class="task-card">Tarea ejemplo</div>
+                        </div>
+                        <div class="kanban-column">
+                            <h3>En Progreso</h3>
+                        </div>
+                        <div class="kanban-column">
+                            <h3>Completado</h3>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="servicios" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Servicios</h1>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <h3>Solicitar Asesoría</h3>
+                            <p>Obtén asesoría especializada</p>
+                            <button class="btn btn-primary">Solicitar</button>
+                        </div>
+                        <div class="service-card">
+                            <h3>Solicitar Consultoría</h3>
+                            <p>Consultoría técnica</p>
+                            <button class="btn btn-primary">Solicitar</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="usuarios" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Gestión de Usuarios</h1>
+                        <button class="btn btn-primary">Nuevo Usuario</button>
+                    </div>
+                    <div class="users-table">
+                        <p>Lista de usuarios...</p>
+                    </div>
+                </section>
+
+                <section id="calendario" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Calendario</h1>
+                        <button class="btn btn-primary">Nuevo Evento</button>
+                    </div>
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <button class="btn-nav" id="prev-month">&lt;</button>
+                            <h3 id="current-month">Enero 2025</h3>
+                            <button class="btn-nav" id="next-month">&gt;</button>
+                        </div>
+                        <div class="calendar-grid" id="calendar-grid">
+                            <!-- Calendario se genera dinámicamente -->
+                        </div>
+                    </div>
+                </section>
+
+                <section id="perfil" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Mi Perfil</h1>
+                    </div>
+                    <div class="profile-info">
+                        <p>Información del perfil...</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="js/core/ConfigManager.js"></script>
+    <script src="js/dashboard-main.js"></script>
+    <script src="js/dashboard-kpis.js"></script>
+    <link rel="stylesheet" href="css/projects.css">
+</body>
+</html>
